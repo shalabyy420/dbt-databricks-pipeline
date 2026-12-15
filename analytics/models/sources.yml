@@ -1,7 +1,7 @@
 sources:
-  - name: jobs
-    database: raw
-    schema: jobs
+  - name: jobs # changable name for the source
+    database: raw # not changable it represents the database name in your warehouse
+    schema: jobs # not changable it represents the schema name in your warehouse
     tables:
       - name: raw_job_postings
         description: Job postings data from the jobs database.
