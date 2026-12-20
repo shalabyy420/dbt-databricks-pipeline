@@ -7,7 +7,7 @@
 
     {%- else -%}
 
-        /*default schema removed here*/ {{ custom_schema_name | trim }}
+        {#default schema removed here#} {{ custom_schema_name | trim }}
 
     {%- endif -%}
 
