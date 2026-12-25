@@ -6,6 +6,8 @@ models:
     columns:
       - name: job_id
         description: The scraper's posting id. Not unique at this grain - one row per posting per scrape day.
+        data_tests:
+          - not_null
       - name: search_term
         description: The role the scraper searched for; three values by construction.
       - name: search_date
@@ -24,12 +26,16 @@ models:
         description: Posting platform (job_via with the 'via ' scraper artifact stripped, ~6.3k rows).
       - name: job_schedule_type
         description: As scraped; 12,252 nulls stay null - documented, not fixed.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Full-time", "Part-time", "Contract", "Temporary", "Internship", "Commission", "Volunteer"]      
+              config:
+                severity: WARN
       - name: job_work_from_home
         description: True when the posting is flagged remote.
       - name: job_posted_at
         description: Raw relative posted time ('10 hours ago'), kept unparsed - search_date carries the time axis; parsing it is a supporter exercise.
-      - name: job_salary
-        description: Raw salary text, unparsed for now.
       - name: has_no_degree_required
         description: >
           Boolean flag indicating whether the job posting states that
@@ -46,6 +52,22 @@ models:
         description: >
           Boolean flag indicating whether health insurance is mentioned
           as a benefit offered by the employer.
+      - name: salary_min
+        description: >
+          The minimum salary offered for the job posting.
+        data_tests:
+          - non_negative
+      - name: salary_max
+        description: >
+          The maximum salary offered for the job posting.
+        data_tests:
+          - non_negative
+      - name: salary_avg
+        description: >
+          The average salary calculated from the minimum and maximum
+          salary values.
+        data_tests:
+          - non_negative
 
   - name: stg_job_skills
     description: >
