@@ -81,3 +81,16 @@ models:
         description: Skill key; the human-readable text rides in skill_keyword.
       - name: skill_keyword
         description: Skill text as extracted, trimmed.
+
+unit_tests:
+  - name: test_parse_salary_shape
+    description: >
+      Test that the parse_salary macro returns a dictionary with the expected keys and values.
+    model: stg_job_postings
+    given:
+      - input: source('jobs', 'raw-_job_postings')
+        rows:
+          - {job_id: 1, job_salary: "100K–186K a year"}
+    expect:
+      rows:
+        - {job_id: 1, salary_min: 100000, salary_max: 186000}
