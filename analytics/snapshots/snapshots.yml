@@ -1,0 +1,48 @@
+# NOTE: all that have # before are options but luke did not use
+
+snapshots:
+  - name: job_postings_snapshot
+    relation: ref('stg_job_postings_current')  # Model to track
+    description: >
+      Tracks historical changes to job postings.
+
+    config:
+      schema: snapshots               # Target schema
+      # alias: job_postings_history     # Physical table name
+
+      unique_key: job_id         # Uniquely identifies each record or a surrogate key if the source table doesn't have one
+
+      strategy: check                  # Detect changes by comparing values
+# timestamp strategy is also available if a column with the last modified timestamp exists
+      check_cols:                     # Columns to monitor for changes
+        - job_schedule_type
+        - salary_min
+        - salary_max
+        - salary_avg
+        - job_title
+        - salary_currency
+        - job_location
+        - job_work_from_home
+        - company_name
+        - has_health_insurance
+        - has_dental_insurance
+        - has_paid_time_off
+        - has_no_degree_mentioned
+
+      # snapshot_meta_column_names:     # Rename default metadata columns
+      # dbt_valid_from: valid_from     # When this version became valid
+      # dbt_valid_to: valid_to         # When this version stopped being valid
+      # dbt_scd_id: scd_id             # Unique ID for each historical version
+      updated_at: searched_at     # Timestamp associated with the change
+
+      # dbt_valid_to_current: "to_date('9999-12-31')"  # Marks current records instead of NULL
+
+      # hard_deletes: invalidate        # Close the validity period if a source row is deleted
+
+      # tags:                           # Group snapshots for selection
+        #- snapshot
+        #- job_postings
+
+      #persist_docs:                   # Save descriptions in the warehouse
+        #relation: true
+        #columns: true
