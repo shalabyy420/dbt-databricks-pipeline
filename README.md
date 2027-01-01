@@ -112,8 +112,8 @@ Backfill a year of snapshot history in one query: paste [`scripts/backfill_job_p
 │   ├── models/                       # staging → intermediate → marts (the star)
 │   ├── snapshots/                    # SCD2: job_postings_snapshot
 │   ├── seeds/                        # the skill taxonomy
-│   ├── macros/                       # parse_salary + generate_schema_name
-│   ├── tests/                        # singular + custom generic
+│   ├── macros/                       # parse_salary + generate_schema_name + singular tests
+│   ├── tests/                        # custom generic
 │   └── analyses/                     # the questions
 ├── scripts/                          # load_raw.py (the job's ingest task) + snapshot backfill
 └── img/                              # README assets
