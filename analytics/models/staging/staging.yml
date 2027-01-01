@@ -88,7 +88,7 @@ unit_tests:
       Test that the parse_salary macro returns a dictionary with the expected keys and values.
     model: stg_job_postings
     given:
-      - input: source('jobs', 'raw-_job_postings')
+      - input: source('jobs', 'raw_job_postings')
         rows:
           - {job_id: 1, job_salary: "100K–186K a year"}
     expect:
